@@ -69,7 +69,7 @@
 │   ├── css/                   # CSS ter-build (apps, dashboard, komponen)
 │   ├── js/                    # ES Modules (main, core, pages-public, pages-dashboard, dll.)
 │   └── assets/                # Logo, favicon, font, dan vendor lokal
-├── scripts/                   # Utilitas admin & operasional
+├── scripts/                   # Utilitas admin & smoke test
 ├── docs/screenshots/          # Screenshot untuk README
 ├── storage/                   # Media runtime (tidak di-commit)
 ├── .env.example                # Contoh variabel lingkungan

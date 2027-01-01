@@ -443,11 +443,6 @@ def main() -> int:
         action="store_true",
         help="Lewati cek terautentikasi meskipun SMOKE_EMAIL/SMOKE_PASSWORD tersedia",
     )
-    parser.add_argument(
-        "--email-on-fail",
-        action="store_true",
-        help="Kirim email notifikasi ke ALERT_EMAIL bila ada cek yang gagal",
-    )
     args = parser.parse_args()
 
     client = Client(args.base_url, args.timeout)
@@ -468,30 +463,7 @@ def main() -> int:
     else:
         runner.run("login + chat terautentikasi", runner.check_authenticated)
 
-    exit_code = runner.print_results()
-    if exit_code and args.email_on_fail:
-        failures = [
-            f"- {name}: {detail}" for status, name, detail in runner.results if status == "FAIL"
-        ]
-        body = (
-            f"Smoke test EazZy Apps gagal.\n"
-            f"URL: {client.base_url}\n"
-            f"Jumlah gagal: {len(failures)} dari {len(runner.results)} cek.\n\n"
-            "Detail kegagalan:\n"
-            + "\n".join(failures)
-            + "\n\nLihat log lengkap: journalctl -u eazzy-apps-smoke.service -n 50"
-        )
-        try:
-            from alert_mail import send_alert
-
-            recipients = send_alert("Smoke test gagal", body)
-            print(f"[INFO] Email notifikasi kegagalan terkirim ke {', '.join(recipients)}")
-        except Exception as exc:
-            print(
-                f"[WARN] Email notifikasi kegagalan gagal dikirim: {type(exc).__name__}: {exc}",
-                file=sys.stderr,
-            )
-    return exit_code
+    return runner.print_results()
 
 
 if __name__ == "__main__":

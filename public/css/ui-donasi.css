@@ -1,0 +1,870 @@
+/* ============================================================
+   EazZy Apps — halaman Donasi
+   Scoped ke .ez-donasi; dimuat setelah style/header/theme/apps.
+   ============================================================ */
+
+.ez-donasi {
+  --don-bg: #f8fafc;
+  --don-surface: #ffffff;
+  --don-surface-soft: #f1f5f9;
+  --don-border: #e2e8f0;
+  --don-border-strong: #cbd5e1;
+  --don-text: #0f172a;
+  --don-text-soft: #475569;
+  --don-text-muted: #64748b;
+  --don-eyebrow: #0284c7;
+  --don-shadow: 0 18px 45px -28px rgba(15, 23, 42, 0.25);
+
+  flex: 1 1 0%;
+  min-width: 0;
+  background-color: var(--don-bg);
+  color: var(--don-text);
+}
+
+html[data-theme="dark"] .ez-donasi {
+  --don-bg: #020617;
+  --don-surface: #0f172a;
+  --don-surface-soft: #0b1220;
+  --don-border: #1e293b;
+  --don-border-strong: #334155;
+  --don-text: #f8fafc;
+  --don-text-soft: #cbd5e1;
+  --don-text-muted: #94a3b8;
+  --don-eyebrow: #38bdf8;
+  --don-shadow: 0 18px 45px -28px rgba(0, 0, 0, 0.65);
+}
+
+.ez-donasi *,
+.ez-donasi *::before,
+.ez-donasi *::after {
+  box-sizing: border-box;
+}
+
+.ez-donasi__container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+/* ---------- Hero ---------- */
+.ez-donasi-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(30, 41, 59, 0.8);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #020617 0%, #0f172a 55%, #111827 100%);
+  color: #f8fafc;
+  box-shadow: 0 24px 60px -30px rgba(15, 23, 42, 0.55);
+}
+
+.ez-donasi-hero__grid,
+.ez-donasi-cta__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+.ez-donasi-hero__grid {
+  opacity: 0.25;
+}
+
+.ez-donasi-hero__glow {
+  position: absolute;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 9999px;
+  opacity: 0.38;
+  filter: blur(14px);
+  pointer-events: none;
+  background: radial-gradient(circle at center, currentColor, transparent 68%);
+}
+
+.ez-donasi-hero__glow--sky {
+  top: -6rem;
+  left: -6rem;
+  color: #0ea5e9;
+}
+
+.ez-donasi-hero__glow--indigo {
+  right: -4rem;
+  bottom: -5rem;
+  color: #6366f1;
+}
+
+.ez-donasi-hero__glow--amber {
+  top: 0;
+  right: 33%;
+  width: 14rem;
+  height: 14rem;
+  color: #fbbf24;
+}
+
+.ez-donasi-hero__content {
+  position: relative;
+  z-index: 10;
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.ez-donasi-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.ez-donasi-breadcrumb a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ez-donasi-breadcrumb a:hover,
+.ez-donasi-breadcrumb a:focus-visible {
+  color: #ffffff;
+}
+
+.ez-donasi-breadcrumb__sep {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.ez-donasi-breadcrumb span {
+  color: #e2e8f0;
+}
+
+.ez-donasi-hero__center {
+  display: flex;
+  max-width: 48rem;
+  margin: 1.75rem auto 0;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ez-donasi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.375rem 1rem;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+  background-color: rgba(56, 189, 248, 0.1);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #bae6fd;
+}
+
+.ez-donasi-badge__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #fbbf24;
+}
+
+.ez-donasi-hero__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  margin-top: 1.75rem;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 1rem;
+  background-color: rgba(14, 165, 233, 0.15);
+  color: #7dd3fc;
+}
+
+.ez-donasi-hero__icon svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.ez-donasi-hero__title {
+  margin: 1.25rem 0 0;
+  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background-image: linear-gradient(90deg, #f8fafc 0%, #bae6fd 45%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ez-donasi-hero__lead {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.ez-donasi-hero__actions,
+.ez-donasi-cta__actions {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.ez-donasi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ez-donasi-btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.ez-donasi-btn--primary {
+  background-color: #fbbf24;
+  color: #020617;
+  box-shadow: 0 12px 30px -12px rgba(245, 158, 11, 0.55);
+}
+
+.ez-donasi-btn--primary:hover,
+.ez-donasi-btn--primary:focus-visible {
+  background-color: #fcd34d;
+  transform: translateY(-2px);
+}
+
+.ez-donasi-btn--ghost {
+  border-color: rgba(51, 65, 85, 0.9);
+  background-color: rgba(30, 41, 59, 0.7);
+  color: #e2e8f0;
+}
+
+.ez-donasi-btn--ghost:hover,
+.ez-donasi-btn--ghost:focus-visible {
+  border-color: rgba(148, 163, 184, 0.6);
+  background-color: rgba(51, 65, 85, 0.85);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.ez-donasi-btn--light {
+  background-color: #ffffff;
+  color: #4338ca;
+  box-shadow: 0 16px 35px -18px rgba(2, 6, 23, 0.55);
+}
+
+.ez-donasi-btn--light:hover,
+.ez-donasi-btn--light:focus-visible {
+  background-color: #f0f9ff;
+  transform: translateY(-2px);
+}
+
+.ez-donasi-btn--outline-light {
+  border-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.ez-donasi-btn--outline-light:hover,
+.ez-donasi-btn--outline-light:focus-visible {
+  border-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.ez-donasi-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.ez-donasi-hero__pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  line-height: 1.3;
+}
+
+.ez-donasi-hero__pills svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #fcd34d;
+}
+
+/* ---------- Section umum ---------- */
+.ez-donasi-section {
+  margin-top: 2rem;
+  /* Kompensasi header sticky (72px) + jarak aman agar anchor #metode tidak tertutup. */
+  scroll-margin-top: 7rem;
+}
+
+.ez-donasi-section--last {
+  margin-bottom: 0.5rem;
+}
+
+.ez-donasi-section__head {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ez-donasi-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--don-eyebrow);
+}
+
+.ez-donasi-section__head h2 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--don-text);
+}
+
+.ez-donasi-section__lead {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--don-text-soft);
+}
+
+/* ---------- Kartu dampak ---------- */
+.ez-donasi-impact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.ez-donasi-impact-card {
+  padding: 1.5rem;
+  border: 1px solid var(--don-border);
+  border-radius: 1.25rem;
+  background-color: var(--don-surface);
+  box-shadow: var(--don-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ez-donasi-impact-card:hover {
+  border-color: var(--don-border-strong);
+  transform: translateY(-3px);
+}
+
+.ez-donasi-impact-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+}
+
+.ez-donasi-impact-card__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.ez-donasi-impact-card__icon--sky {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.ez-donasi-impact-card__icon--indigo {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+}
+
+.ez-donasi-impact-card__icon--emerald {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+html[data-theme="dark"] .ez-donasi-impact-card__icon--sky {
+  background-color: rgba(14, 165, 233, 0.16);
+  color: #7dd3fc;
+}
+
+html[data-theme="dark"] .ez-donasi-impact-card__icon--indigo {
+  background-color: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+}
+
+html[data-theme="dark"] .ez-donasi-impact-card__icon--emerald {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+.ez-donasi-impact-card h3 {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--don-text);
+}
+
+.ez-donasi-impact-card p {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--don-text-soft);
+}
+
+/* ---------- Metode donasi ---------- */
+.ez-donasi-methods-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.ez-donasi-method {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--method-border);
+  border-radius: 1.25rem;
+  background-color: var(--method-bg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ez-donasi-method:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--don-shadow);
+}
+
+.ez-donasi-method--saweria {
+  --method-bg: #fef2f2;
+  --method-border: #fecaca;
+  --method-icon-bg: #fee2e2;
+  --method-icon: #dc2626;
+  --method-title: #7f1d1d;
+  --method-text: rgba(127, 29, 29, 0.74);
+  --method-detail: #7f1d1d;
+  --method-link: #b91c1c;
+  --method-link-hover: #7f1d1d;
+}
+
+.ez-donasi-method--trakteer {
+  --method-bg: #ecfdf5;
+  --method-border: #a7f3d0;
+  --method-icon-bg: #d1fae5;
+  --method-icon: #059669;
+  --method-title: #064e3b;
+  --method-text: rgba(6, 78, 59, 0.74);
+  --method-detail: #064e3b;
+  --method-link: #047857;
+  --method-link-hover: #064e3b;
+}
+
+.ez-donasi-method--paypal {
+  --method-bg: #f0f9ff;
+  --method-border: #bae6fd;
+  --method-icon-bg: #e0f2fe;
+  --method-icon: #0284c7;
+  --method-title: #0c4a6e;
+  --method-text: rgba(12, 74, 110, 0.74);
+  --method-detail: #0c4a6e;
+  --method-link: #0369a1;
+  --method-link-hover: #0c4a6e;
+}
+
+.ez-donasi-method--github {
+  --method-bg: #f5f3ff;
+  --method-border: #ddd6fe;
+  --method-icon-bg: #ede9fe;
+  --method-icon: #7c3aed;
+  --method-title: #2e1065;
+  --method-text: rgba(46, 16, 101, 0.74);
+  --method-detail: #2e1065;
+  --method-link: #6d28d9;
+  --method-link-hover: #2e1065;
+}
+
+html[data-theme="dark"] .ez-donasi-method--saweria {
+  --method-bg: rgba(239, 68, 68, 0.08);
+  --method-border: rgba(248, 113, 113, 0.3);
+  --method-icon-bg: rgba(239, 68, 68, 0.18);
+  --method-icon: #fca5a5;
+  --method-title: #fecaca;
+  --method-text: rgba(254, 202, 202, 0.82);
+  --method-detail: #fecaca;
+  --method-link: #fca5a5;
+  --method-link-hover: #ffffff;
+}
+
+html[data-theme="dark"] .ez-donasi-method--trakteer {
+  --method-bg: rgba(16, 185, 129, 0.08);
+  --method-border: rgba(52, 211, 153, 0.3);
+  --method-icon-bg: rgba(16, 185, 129, 0.18);
+  --method-icon: #6ee7b7;
+  --method-title: #a7f3d0;
+  --method-text: rgba(167, 243, 208, 0.82);
+  --method-detail: #a7f3d0;
+  --method-link: #6ee7b7;
+  --method-link-hover: #ffffff;
+}
+
+html[data-theme="dark"] .ez-donasi-method--paypal {
+  --method-bg: rgba(14, 165, 233, 0.08);
+  --method-border: rgba(56, 189, 248, 0.3);
+  --method-icon-bg: rgba(14, 165, 233, 0.18);
+  --method-icon: #7dd3fc;
+  --method-title: #bae6fd;
+  --method-text: rgba(186, 230, 253, 0.82);
+  --method-detail: #bae6fd;
+  --method-link: #7dd3fc;
+  --method-link-hover: #ffffff;
+}
+
+html[data-theme="dark"] .ez-donasi-method--github {
+  --method-bg: rgba(139, 92, 246, 0.08);
+  --method-border: rgba(167, 139, 250, 0.3);
+  --method-icon-bg: rgba(139, 92, 246, 0.18);
+  --method-icon: #c4b5fd;
+  --method-title: #ddd6fe;
+  --method-text: rgba(221, 214, 254, 0.82);
+  --method-detail: #ddd6fe;
+  --method-link: #c4b5fd;
+  --method-link-hover: #ffffff;
+}
+
+.ez-donasi-method__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ez-donasi-method__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background-color: var(--method-icon-bg);
+  color: var(--method-icon);
+}
+
+.ez-donasi-method__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ez-donasi-method__head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--method-title);
+}
+
+.ez-donasi-method__desc {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--method-text);
+}
+
+.ez-donasi-method__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--method-detail);
+  overflow-wrap: anywhere;
+}
+
+.ez-donasi-method__details strong {
+  font-weight: 700;
+}
+
+.ez-donasi-method__details a {
+  color: var(--method-detail);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.ez-donasi-method__details a:hover,
+.ez-donasi-method__details a:focus-visible {
+  color: var(--method-link-hover);
+}
+
+.ez-donasi-method__link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--method-link);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ez-donasi-method__link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ez-donasi-method__link:hover,
+.ez-donasi-method__link:focus-visible {
+  color: var(--method-link-hover);
+}
+
+/* ---------- CTA sponsor ---------- */
+.ez-donasi-cta {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: 0 24px 55px -30px rgba(49, 46, 129, 0.65);
+}
+
+.ez-donasi-cta__grid {
+  opacity: 0.15;
+}
+
+.ez-donasi-cta__content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.ez-donasi-cta__copy {
+  max-width: 40rem;
+}
+
+.ez-donasi-cta__eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bae6fd;
+}
+
+.ez-donasi-cta h2 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ez-donasi-cta__copy p:last-child {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #dbeafe;
+}
+
+.ez-donasi-cta__actions {
+  margin-top: 0;
+}
+
+/* ---------- Fokus & aksesibilitas ---------- */
+.ez-donasi a:focus-visible,
+.ez-donasi button:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.ez-donasi-method a:focus-visible {
+  outline-color: var(--method-link);
+}
+
+.ez-donasi-hero a:focus-visible,
+.ez-donasi-cta a:focus-visible {
+  outline-color: #fde68a;
+}
+
+/* ---------- Responsif ---------- */
+@media (min-width: 640px) {
+  .ez-donasi__container {
+    padding: 1.75rem 1.5rem 3.5rem;
+  }
+
+  .ez-donasi-hero {
+    border-radius: 2rem;
+  }
+
+  .ez-donasi-hero__content {
+    padding: 2rem 2.5rem 2.75rem;
+  }
+
+  .ez-donasi-breadcrumb {
+    font-size: 0.875rem;
+  }
+
+  .ez-donasi-hero__lead {
+    font-size: 1rem;
+  }
+
+  .ez-donasi-hero__actions,
+  .ez-donasi-cta__actions {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ez-donasi-btn {
+    width: auto;
+  }
+
+  .ez-donasi-cta {
+    border-radius: 2rem;
+  }
+
+  .ez-donasi-cta__content {
+    padding: 2rem;
+  }
+
+  .ez-donasi-cta__actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 640px) {
+  .ez-donasi-methods-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .ez-donasi__container {
+    padding: 2.25rem 2rem 4rem;
+  }
+
+  .ez-donasi-section {
+    margin-top: 2.5rem;
+  }
+
+  .ez-donasi-impact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ez-donasi-section__lead {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ez-donasi__container {
+    padding: 2.5rem 2rem 4.5rem;
+  }
+
+  .ez-donasi-methods-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ez-donasi-hero__content {
+    padding: 2.5rem 3.5rem 3.25rem;
+  }
+
+  .ez-donasi-cta__content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.5rem;
+  }
+
+  .ez-donasi-cta__actions {
+    flex-shrink: 0;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 359px) {
+  .ez-donasi__container {
+    padding-inline: 0.75rem;
+  }
+
+  .ez-donasi-hero__content {
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-donasi *,
+  .ez-donasi *::before,
+  .ez-donasi *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .ez-donasi-btn:hover,
+  .ez-donasi-impact-card:hover,
+  .ez-donasi-method:hover {
+    transform: none;
+  }
+}

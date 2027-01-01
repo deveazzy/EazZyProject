@@ -1,59 +1,94 @@
 # EazZy Apps
 
-Platform aplikasi bisnis gratis untuk UMKM dan usaha kecil: toko online, katalog produk, manajemen pesanan, stok, pegawai, laporan penjualan, dan chat pelanggan dalam satu aplikasi.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/deveazzy/EazZyProject?style=social)](https://github.com/deveazzy/EazZyProject/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/deveazzy/EazZyProject?style=social)](https://github.com/deveazzy/EazZyProject/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/deveazzy/EazZyProject)](https://github.com/deveazzy/EazZyProject/issues)
 
-- **Situs live:** https://apps.eaz-zy.site
-- **Lisensi:** MIT (lihat `LICENSE`)
-- **Bahasa antarmuka:** Indonesia & Inggris
+**EazZy Apps** adalah platform aplikasi bisnis gratis untuk UMKM dan usaha kecil: toko online, katalog produk, manajemen pesanan, stok, pegawai, laporan penjualan, dan chat pelanggan dalam satu aplikasi. Dibangun dengan **FastAPI**, **PostgreSQL**, dan **JavaScript ES Modules** yang ringan serta siap pakai.
 
-## Pratinjau Aplikasi
+- **Live demo:** https://apps.eaz-zy.site
+- **Repositori:** https://github.com/deveazzy/EazZyProject
+- **Lisensi:** MIT
 
-<table>
-  <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/home-dark.png" alt="Beranda EazZy Apps"><br><sub>Beranda</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/storefront-dark.png" alt="Toko online publik EazZy Apps"><br><sub>Toko Online Publik</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard toko EazZy Apps"><br><sub>Dashboard Toko</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/donasi-dark.png" alt="Halaman donasi EazZy Apps"><br><sub>Halaman Donasi</sub></td>
-  </tr>
-</table>
+## Sorotan
 
-## Fitur
+- **Toko online publik** dengan halaman toko, katalog produk, keranjang, checkout, pelacakan pesanan, dan halaman SEO.
+- **Dashboard toko lengkap**: ringkasan, produk, pesanan, pelanggan, kategori, promo, pengeluaran, retur, ulasan, pegawai, laporan, dan analitik.
+- **Pembayaran langsung ke pemilik toko** dengan konfirmasi, unggah bukti bayar, dan QR code.
+- **Chat pelanggan & notifikasi** dengan widget chat publik dan dukungan web push (Firebase Cloud Messaging opsional).
+- **Manajemen tim & peran**: pemilik usaha, pegawai, dan admin platform dengan kontrol akses berbasis peran.
+- **Tema terang & gelap** dan **dua bahasa Indonesia / Inggris** dengan preferensi tersimpan di browser.
+- **Autentikasi & keamanan**: sesi cookie `HttpOnly`, Argon2, JWT, rate limit, serta header CSP/HSTS.
+- **Aset lokal**: CSS, JavaScript, font, dan library vendor tersedia di dalam repositori tanpa ketergantungan CDN.
 
-- **Toko online publik:** halaman toko, katalog produk, keranjang, checkout, pelacakan pesanan, dan halaman SEO.
-- **Dashboard toko:** ringkasan, produk, pesanan, stok, promosi, pengeluaran, retur, ulasan, laporan, dan analitik.
-- **Manajemen tim & toko:** akun pemilik, pegawai, peran, dan pengaturan toko.
-- **Pelanggan & chat:** widget chat publik, notifikasi, dan dukungan web push (FCM opsional).
-- **Admin platform:** manajemen toko, pengguna, log, dan kesehatan layanan.
-- **Autentikasi:** sesi cookie `HttpOnly`, login email/kata sandi, Google OAuth (opsional), reset kata sandi, dan proteksi rate limit.
-- **Aset lokal:** CSS, JavaScript, dan vendor disimpan di `public/assets` tanpa ketergantungan CDN.
+## Pratinjau
 
-## Tumpukan Teknologi
+| Beranda | Toko Online Publik |
+| --- | --- |
+| ![Beranda EazZy Apps](docs/screenshots/home-dark.png) | ![Toko Online Publik](docs/screenshots/storefront-dark.png) |
 
-- **Backend:** Python, FastAPI, SQLAlchemy (async), Alembic, PostgreSQL (`asyncpg`)
-- **Frontend:** JavaScript ES Modules, HTML, CSS (aset ter-build ada di `public/`)
-- **Media & keamanan:** Pillow, `pwdlib` (Argon2), PyJWT, header keamanan CSP/HSTS
-- **Opsional:** Google OAuth, Firebase Cloud Messaging (Web Push)
+| Dashboard Toko | Halaman Donasi |
+| --- | --- |
+| ![Dashboard Toko](docs/screenshots/dashboard-dark.png) | ![Halaman Donasi](docs/screenshots/donasi-dark.png) |
 
-## Struktur Proyek
+## Halaman utama
+
+| Kategori | Route |
+| --- | --- |
+| Publik | `/`, `/toko/:slug`, `/lacak`, `/donasi`, `/masuk`, `/daftar` |
+| Dashboard toko | `/app/ringkasan`, `/app/produk`, `/app/pesanan`, `/app/pelanggan`, `/app/kategori`, `/app/promo`, `/app/pengeluaran`, `/app/retur`, `/app/ulasan`, `/app/pegawai`, `/app/laporan`, `/app/analitik`, `/app/chat-toko`, `/app/toko`, `/app/akun` |
+| Admin platform | `/app/admin`, `/app/admin/toko`, `/app/admin/pengguna`, `/app/admin/pesanan`, `/app/admin/log`, `/app/chat-platform` |
+
+## Tumpukan teknologi
+
+- **Python 3.12+** dengan **FastAPI** dan **Uvicorn** untuk API dan layanan backend.
+- **PostgreSQL** dengan **SQLAlchemy async** (`asyncpg`) dan **Alembic** untuk migrasi database.
+- **Pydantic Settings** untuk konfigurasi environment.
+- **Keamanan:** `pwdlib` (Argon2), PyJWT, dan middleware keamanan aplikasi.
+- **Media:** Pillow untuk pemrosesan gambar produk.
+- **Frontend:** JavaScript ES Modules, HTML, dan CSS ter-build di `public/`.
+- **Integrasi opsional:** Google OAuth dan Firebase Cloud Messaging (Web Push).
+
+## Struktur proyek
 
 ```text
 .
-├── app/                  # Aplikasi FastAPI (API, model, layanan, konfigurasi)
-├── alembic/              # Migrasi database
+├── app/
+│   ├── main.py                # Entry point FastAPI & middleware keamanan
+│   ├── models.py              # Model database SQLAlchemy
+│   ├── schemas.py             # Skema request/response
+│   ├── api/
+│   │   ├── router.py          # Registrasi seluruh route API
+│   │   └── routes/            # Auth, toko, produk, pesanan, admin, chat, SEO, dll.
+│   ├── core/                  # Konfigurasi, dependency, dan keamanan
+│   └── services/              # Logika bisnis (pesanan, chat, notifikasi, push, media)
+├── alembic/                   # Migrasi database
+├── public/                    # Document root frontend
+│   ├── index.html
+│   ├── css/                   # CSS ter-build (apps, dashboard, komponen)
+│   ├── js/                    # ES Modules (main, core, pages-public, pages-dashboard, dll.)
+│   └── assets/                # Logo, favicon, font, dan vendor lokal
+├── scripts/                   # Utilitas admin & operasional
+├── docs/screenshots/          # Screenshot untuk README
+├── storage/                   # Media runtime (tidak di-commit)
+├── .env.example                # Contoh variabel lingkungan
 ├── alembic.ini
-├── public/               # Frontend statis (index.html, js, css, assets)
-├── scripts/              # Util operasional (admin, backup, smoke test, alert)
-├── storage/              # Direktori runtime media & bukti pembayaran (tidak di-commit)
 ├── requirements.txt
 ├── requirements.lock
-└── .env.example
+└── LICENSE
 ```
 
-## Menjalankan Lokal
+## Menjalankan secara lokal
 
-Prasyarat: Python 3.12+ dan PostgreSQL.
+### Prasyarat
+
+- Python **3.12+**.
+- PostgreSQL (disarankan 13+).
+- Browser modern (Chrome/Firefox/Edge/Safari).
+- Web server seperti Nginx untuk menyajikan `public/` dan meneruskan `/api/` ke Uvicorn.
+
+### Langkah cepat
 
 ```bash
 git clone https://github.com/deveazzy/EazZyProject.git
@@ -64,55 +99,54 @@ source venv/bin/activate
 pip install -r requirements.lock
 
 cp .env.example .env
-# Edit .env: sesuaikan DATABASE_URL, SECRET_KEY, ALLOWED_ORIGINS, dll.
+# Sesuaikan DATABASE_URL, SECRET_KEY, ALLOWED_ORIGINS, dll.
 
-# Buat database PostgreSQL terlebih dahulu, lalu jalankan migrasi:
 alembic upgrade head
-
-# Buat akun administrator:
 python scripts/create_admin.py --email admin@example.com --credentials-file /tmp/admin-cred.txt
 
-# Jalankan API + frontend statis
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Untuk pengembangan, arahkan `PUBLIC_BASE_URL`/`ALLOWED_ORIGINS` ke alamat lokal Anda dan sajikan folder `public/` melalui web server (nginx) atau reverse proxy ke aplikasi FastAPI.
+Untuk frontend, sajikan folder `public/` melalui web server dan arahkan request `/api/` ke layanan Uvicorn di port `8000`. Untuk deployment produksi, gunakan HTTPS di balik reverse proxy dan pastikan `PUBLIC_BASE_URL` serta `ALLOWED_ORIGINS` sesuai domain Anda.
 
-## Konfigurasi
+### Konfigurasi
 
-Semua konfigurasi dibaca dari environment / file `.env`. Lihat `.env.example` untuk daftar lengkap. File `.env`, `.smoke.env`, `.secrets`, folder `backups/`, `venv/`, dan data runtime `storage/` **tidak boleh** di-commit.
+Salin `.env.example` menjadi `.env`, lalu sesuaikan nilai yang dibutuhkan. File `.env` bersifat lokal dan tidak boleh di-commit. Variabel utama:
 
-## Skrip Operasional
+- `DATABASE_URL` — koneksi PostgreSQL (`postgresql+asyncpg://...`)
+- `SECRET_KEY` — kunci acak panjang untuk sesi/JWT
+- `ALLOWED_ORIGINS` — origin frontend yang diizinkan
+- `PUBLIC_BASE_URL` — URL publik aplikasi
+- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` — opsional untuk login Google
+- `FCM_*` — opsional untuk Web Push/Firebase
+
+## Verifikasi
 
 ```bash
-# Smoke test read-only (opsional dengan kredensial lewat environment)
+python3 -m compileall -q app alembic scripts
+find public -name '*.js' -not -path '*/assets/vendor/*' -print0 | xargs -0 -n1 node --check
 python scripts/smoke_test.py
-
-# Backup aplikasi + database
-python scripts/backup_apps.py
-
-# Email alert operasional (butuh ALERT_EMAIL & SMTP)
-python scripts/alert_mail.py --test
 ```
-
-## Keamanan
-
-- Jangan pernah commit kredensial, token, service account, atau data pengguna.
-- Gunakan `SECRET_KEY` acak yang panjang di produksi dan HTTPS di balik reverse proxy.
-- Jalankan aplikasi sebagai pengguna non-root dengan izin minimal.
-- Laporkan masalah keamanan secara privat kepada pemelihara proyek.
 
 ## Kontribusi
 
-1. Fork repositori ini.
+Kontribusi sangat diterima:
+
+1. **Fork** repositori ini.
 2. Buat branch fitur (`git switch -c fitur/nama-fitur`).
-3. Lakukan perubahan dan commit dengan pesan deskriptif.
-4. Buat Pull Request ke branch `main`.
+3. Lakukan perubahan dengan tetap menjaga gaya kode dan tanpa menyertakan data sensitif.
+4. Commit dengan pesan yang deskriptif.
+5. Buat **Pull Request** ke branch `main`.
+
+## Sponsor
+
+Jika proyek ini bermanfaat, Anda dapat mendukung pengembangan berkelanjutan melalui [GitHub Sponsors](https://github.com/sponsors/deveazzy).
 
 ## Lisensi
 
-Proyek ini dilisensikan di bawah **MIT License**. Lihat file `LICENSE`.
+Dirilis di bawah [MIT License](LICENSE). Anda bebas menggunakan, memodifikasi, dan mendistribusikan kode ini dengan tetap menyertakan lisensi asli.
 
 ---
 
-**EazZy Apps — Smart Apps Free For Everyone**
+**EazZy Studio** — *EazZy Apps, Smart Apps Free For Everyone*  
+https://eaz-zy.site

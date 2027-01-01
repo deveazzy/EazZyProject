@@ -6,6 +6,19 @@ Platform aplikasi bisnis gratis untuk UMKM dan usaha kecil: toko online, katalog
 - **Lisensi:** MIT (lihat `LICENSE`)
 - **Bahasa antarmuka:** Indonesia & Inggris
 
+## Pratinjau Aplikasi
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/home.png" alt="Beranda EazZy Apps"><br><sub>Beranda</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/storefront.png" alt="Toko online publik EazZy Apps"><br><sub>Toko Online Publik</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/dashboard.png" alt="Dashboard toko EazZy Apps"><br><sub>Dashboard Toko</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/donasi.png" alt="Halaman donasi EazZy Apps"><br><sub>Halaman Donasi</sub></td>
+  </tr>
+</table>
+
 ## Fitur
 
 - **Toko online publik:** halaman toko, katalog produk, keranjang, checkout, pelacakan pesanan, dan halaman SEO.
